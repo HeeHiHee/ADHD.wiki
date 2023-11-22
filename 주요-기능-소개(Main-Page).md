@@ -3,6 +3,21 @@
 - 로그인 이전에는 Header에 로그인 / 회원가입을 보여주고, 로그인을 했을 때는 마이페이지 / 로그아웃을 띄워줌
 - 로그 아웃 클릭 시 로그인 페이지로 이동
 
+#### 🖥 Visual
+<details>
+<summary>Img</summary>
+
+
+- 로그인 전 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/dd53ed9c-472e-411f-b064-73dcf04d9296" width="700" height="370">
+
+
+- 로그인 후 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/c94391fc-fae2-4857-9fbf-76daf463bd04" width="700" height="370">
+
+
+</details>
+
 
 --------------------------
 
@@ -91,6 +106,18 @@ public class ProductServiceImpl implements ProductService {
 
 </details>
 
+
+#### 🖥 Visual
+<details>
+<summary>Img</summary>
+
+
+- 인기상품 화면 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/8e98078a-92d3-45e5-b899-713c2027d2c0" width="700" height="370">
+
+
+</details>
+
 --------------------------
 
 #### ✔ Main 최신상품 리스트
@@ -173,6 +200,18 @@ public class ProductServiceImpl implements ProductService {
 
 </mapper>
 ```
+
+
+</details>
+
+
+#### 🖥 Visual
+<details>
+<summary>Img</summary>
+
+
+- 최신상품 화면 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/2acb943a-5b4a-46df-8b46-d12672be3d21" width="700" height="370">
 
 
 </details>
