@@ -6,12 +6,11 @@
 #### ⌨CODE
 <details>
 <summary>UserController.java</summary>
-```
 
-				@RestController
-@Api(tags = "유저 컨트롤러")
-@RequestMapping("/api/user")
-public class UserController {
+	@RestController
+	@Api(tags = "유저 컨트롤러")
+	@RequestMapping("/api/user")
+	public class UserController {
 	// 응답을 편하게 하기 위해 상수로 지정
 	private static final String SUCCESS = "success";
 	private static final String FAIL = "fail";
@@ -89,5 +88,4 @@ public class UserController {
 		return new ResponseEntity<Map<String, Object>>(result, status);
 	}
 
-```
 </details>
