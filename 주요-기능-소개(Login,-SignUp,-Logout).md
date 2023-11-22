@@ -154,7 +154,7 @@ public class UserController {
 
 </details>
 <details>
-<summary>UserController.java</summary>
+<summary>UserServiceImpl.java</summary>
 
 
 ```java
@@ -181,7 +181,134 @@ public class UserServiceImpl implements UserService {
 
 </details>
 <details>
+<summary>userMapper.xml</summary>
+
+
+```java
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.video.model.dao.UserDao">
+
+	<insert id="signup" parameterType="User">
+		INSERT INTO User
+		VALUES
+		(#{userId}, #{userPw}, #{userName}, #{userPhone}, #{userEmail}, #{userNickname}, false, 'Y')
+	</insert>
+	
+	<select id="getUserOne" parameterType="String" resultType="User">
+		SELECT * 
+		FROM User
+		WHERE userId = #{userId};
+	</select>
+	
+	<!-- 유저 닉네임 조회 -->
+	<select id="getUserNick" parameterType="String" resultType="User">
+		SELECT * 
+		FROM User
+		WHERE userNickname = #{userNickname};
+	</select>
+</mapper>
+```
+
+
+</details>
+---
+#### ✔회원가입 
+- 회원가입 시 사용자가 입력한 ID와 닉네임이 현재 DB에 있는지 확인 후 중복되지 않으면 회원가입 성공
+- 주소 API를 사용해 사용자의 배송지 등록 
+#### ⌨CODE
+<details>
 <summary>UserController.java</summary>
+
+
+```java
+@RestController
+@Api(tags = "유저 컨트롤러")
+@RequestMapping("/api/user")
+public class UserController {
+	// 응답을 편하게 하기 위해 상수로 지정
+	private static final String SUCCESS = "success";
+	private static final String FAIL = "fail";
+
+	@Autowired
+	private JwtUtil jwtUtil;
+
+	// UserService 라고 하는 친구를 주입
+	@Autowired
+	private UserService userService;
+
+	// 유저 등록하기(회원가입)
+	@ApiOperation("유저 등록하기(회원가입)")
+	@PostMapping("/signup")
+	public ResponseEntity<Map<String, Object>> signup(@RequestBody User user) throws UnsupportedEncodingException {
+		Map<String, Object> result = new HashMap<String, Object>();
+		HttpStatus status = null;
+
+		User dbUser1 = userService.getUserOne(user.getUserId());
+		User dbUser2 = userService.getUserNick(user.getUserNickname());
+
+		// null 값이면 id가 중복되는 게 없으므로 회원가입 성공
+		if (dbUser1 == null && dbUser2 == null) {
+			userService.signup(user);
+			result.put("message", SUCCESS);
+			status = HttpStatus.ACCEPTED;
+		} else {
+			// 아이디가 겹칠 때
+			if (dbUser1 != null) {
+				result.put("message", 1);
+				status = HttpStatus.INTERNAL_SERVER_ERROR;
+			}
+			// 닉네임이 겹칠때
+			else {
+				result.put("message", 2);
+				status = HttpStatus.INTERNAL_SERVER_ERROR;
+			}
+		}
+
+		return new ResponseEntity<Map<String, Object>>(result, status);
+	}
+}
+```
+
+
+</details>
+<details>
+<summary>UserServiceImpl.java</summary>
+
+
+```java
+@Service
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private UserDao userDao;
+	
+	// 회원가입
+	@Override
+	public void signup(User user) {
+		userDao.signup(user);
+	}
+
+	// 유저 한 명 조회
+	@Override
+	public User getUserOne(String id) {
+		return userDao.getUserOne(id);
+	}
+	
+	// 닉네임에 맞는 유저 조회
+	@Override
+	public User getUserNick(String nick) {
+		return userDao.getUserNick(nick);
+	}
+}
+```
+
+
+</details>
+<details>
+<summary>userMapper.xml</summary>
 
 
 ```java
