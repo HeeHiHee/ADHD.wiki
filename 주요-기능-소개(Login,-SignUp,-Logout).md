@@ -88,6 +88,6 @@ public class UserController {
 
 		return new ResponseEntity<Map<String, Object>>(result, status);
 	}
-
+}
 ```
 </details>
