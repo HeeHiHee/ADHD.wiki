@@ -10,11 +10,172 @@
 - Main 페이지에서 상품 판매수량 순위에 따른 인기상품 리스트를 보여줌
 - 상품 클릭 시 상품 상세 페이지로 이동
 
+#### ⌨CODE
+<details>
+<summary>ProductController.java</summary>
+
+
+```java
+@RestController
+@RequestMapping("/api/product")
+@Api(tags = "상품 컨트롤러")
+public class ProductController extends HttpServlet {
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	@Autowired
+	private ProductService pService;	
+	
+	// 인기상품 리스트 추출
+	@ApiOperation("인기상품 리스트 추출")
+	@GetMapping("/bestProducts")
+	public ResponseEntity<List<Product>> productList1(){
+		List<Product> productList = pService.getBestProduct();
+		return new ResponseEntity<List<Product>>(productList,HttpStatus.OK);		
+	} 
+}
+
+```
+
+
+</details>
+<details>
+<summary>ProductServiceImpl.java</summary>
+
+
+```java
+@Service
+public class ProductServiceImpl implements ProductService {
+	
+	// 의존성 주입
+	@Autowired
+	private ProductDao dao;
+	
+	// 인기상품 조회
+	@Override
+	public List<Product> getBestProduct(){
+		return dao.getBestProduct();
+	}
+
+}
+```
+
+
+</details>
+<details>
+<summary>ProductMapper.xml</summary>
+
+
+```java
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.video.model.dao.ProductDao">	
+	
+	<!-- 인기 상품 조회 -->
+	<select id="getBestProduct" resultType="Product">
+		SELECT productId, productName, price, productImg, regDate, orderCnt
+		FROM Product
+		WHERE productDelete = 'N' AND productType = 1
+		ORDER BY orderCnt DESC
+		LIMIT 10;
+	</select>
+
+</mapper>
+```
+
+
+</details>
+
 --------------------------
 
 #### ✔ Main 최신상품 리스트
 - Main 페이지에서 상품 등록일 최신순으로 최신상품 리스트를 보여줌
 - 상품 클릭 시 상품 상세 페이지로 이동
+
+#### ⌨CODE
+<details>
+<summary>ProductController.java</summary>
+
+
+```java
+@RestController
+@RequestMapping("/api/product")
+@Api(tags = "상품 컨트롤러")
+public class ProductController extends HttpServlet {
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	@Autowired
+	private ProductService pService;	
+	
+	// 최근 등록 상품 리스트 추출
+	@ApiOperation("최근 등록 상품 리스트 추출")
+	@GetMapping("/latelyProducts")
+	public ResponseEntity<List<Product>> productList2(){
+		List<Product> productList = pService.getLatelyProduct();
+		return new ResponseEntity<List<Product>>(productList,HttpStatus.OK);		
+	}
+}
+```
+
+
+</details>
+<details>
+<summary>ProductServiceImpl.java</summary>
+
+
+```java
+@Service
+public class ProductServiceImpl implements ProductService {
+	
+	// 의존성 주입
+	@Autowired
+	private ProductDao dao;
+	
+	// 최근 상품 조회
+	@Override
+	public List<Product> getLatelyProduct() {
+		return dao.getLatelyProduct();
+	}
+
+}
+```
+
+
+</details>
+<details>
+<summary>ProductMapper.xml</summary>
+
+
+```java
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.video.model.dao.ProductDao">
+	
+	<!-- 최근 상품 조회 -->
+	<select id="getLatelyProduct" resultType="Product">
+		SELECT productId, productName, price, productImg, regDate, orderCnt
+		FROM Product
+		WHERE productDelete = 'N' AND productType = 1
+		ORDER BY regDate DESC
+		LIMIT 10;
+	</select>
+
+</mapper>
+```
+
+
+</details>
 
 --------------------------
 
