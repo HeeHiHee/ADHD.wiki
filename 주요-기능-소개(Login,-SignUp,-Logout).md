@@ -6,7 +6,6 @@
 #### ⌨CODE
 <details>
 <summary>UserController.java</summary>
-```
 
     @RestController
     @Api(tags = "유저 컨트롤러")
@@ -90,5 +89,4 @@
 	    }
     }
 
-```
 </details>
