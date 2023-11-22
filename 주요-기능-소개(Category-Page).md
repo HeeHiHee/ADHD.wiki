@@ -2,6 +2,7 @@
 #### ✔ Category별 상품 리스트 제공
 - Header에 있는 '판매상품' 클릭 시 카테고리별 상품 리스트를 보여줌 
 - 유니폼, 모자, 의류, 팬상품 별로 상품 리스트를 보여줌
+- Category 테이블에 부모 Category 컬럼을 생성해 상위 Category를 찾아갈 수 있게 함
 
 #### ⌨CODE
 <details>
