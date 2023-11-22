@@ -1,5 +1,6 @@
 ## 📌 주요 기능
 #### ✔ Category별 상품 리스트 제공
+- Header에 있는 '판매상품' 클릭 시 카테고리별 상품 리스트를 보여
 - 유니폼, 모자, 의류, 팬상품 별로 상품 리스트를 보여줌
 
 #### ⌨CODE
@@ -30,6 +31,53 @@ public class ProductController extends HttpServlet {
 	}
 }
 
+```
+
+
+</details>
+<details>
+<summary>ProductServiceImpl.java</summary>
+
+
+```java
+@Service
+public class ProductServiceImpl implements ProductService {
+	
+	// 의존성 주입
+	@Autowired
+	private ProductDao dao;
+	
+	// 분류별 상품 조회
+	@Override
+	public List<Product> getCategoryProduct(int id) {
+		return dao.getCategoryProduct(id);
+	}
+
+}
+```
+
+
+</details>
+<details>
+<summary>ProductMapper.xml</summary>
+
+
+```java
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.video.model.dao.ProductDao">	
+	
+	<!-- 분류별 상품 조회 -->
+	<select id="getCategoryProduct" resultType="Product" parameterType="int">
+		SELECT p.*
+		FROM Product p
+		JOIN ProductCategory pc ON p.categoryId = pc.categoryId
+		WHERE (pc.parentCategoryId = #{id} OR pc.categoryId = #{id}) AND productDelete = 'N';
+	</select>
+
+</mapper>
 ```
 
 
