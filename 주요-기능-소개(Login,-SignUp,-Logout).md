@@ -180,3 +180,37 @@ public class UserServiceImpl implements UserService {
 
 
 </details>
+<details>
+<summary>UserController.java</summary>
+
+
+```java
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssafy.video.model.dao.UserDao">
+
+	<insert id="signup" parameterType="User">
+		INSERT INTO User
+		VALUES
+		(#{userId}, #{userPw}, #{userName}, #{userPhone}, #{userEmail}, #{userNickname}, false, 'Y')
+	</insert>
+	
+	<select id="getUserOne" parameterType="String" resultType="User">
+		SELECT * 
+		FROM User
+		WHERE userId = #{userId};
+	</select>
+	
+	<!-- 유저 닉네임 조회 -->
+	<select id="getUserNick" parameterType="String" resultType="User">
+		SELECT * 
+		FROM User
+		WHERE userNickname = #{userNickname};
+	</select>
+</mapper>
+```
+
+
+</details>
