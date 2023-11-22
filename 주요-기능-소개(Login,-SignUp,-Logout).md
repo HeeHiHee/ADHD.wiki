@@ -5,6 +5,66 @@
 - 로그인 성공 시 Interceptor를 통해 유효성 검사
 #### ⌨CODE
 <details>
+<summary>JwtUtil.java</summary>
+
+
+```java
+@Component
+public class JwtUtil {
+	
+	private static final String SALT = "SSAFIT";
+	private static final int Time = 1000*60*60; // 유효시간 1시간
+	
+	
+	//1. 토큰 생성 메서드
+	// JwtTest에서 만든 토큰을 자동으로 만들어주는 메서드를 만들기
+	//데이터가 하나만 인자로 들어온다라고 가정하고 / 테스트에 방해가 되는 유효기간 제거
+	public String createToken(String key, String value) throws UnsupportedEncodingException {
+		return Jwts.builder()
+				.setHeaderParam("alg", "HS256") // 알고리즘은 HS256라고 하고
+				.setHeaderParam("typ", "JWT") //헤더완료, 타입은 JWT라고 하겠다.
+				.claim(key, value) // 파라미터 값이 들어감, payload(내용) : key는 value라고 저장하겠다.
+				.setExpiration(new Date(System.currentTimeMillis()+Time)) //페이로드 완료, 유효시간 설정(현재시간 + 3초)
+				.signWith(SignatureAlgorithm.HS256, SALT.getBytes("UTF-8")) //서명완료, 암호화 알고리즘과 시크릿 키를 넣어줌
+				.compact(); // String 형태로 바꿔줘서 String token으로 저장 가능
+	}
+	
+	//2. 토큰 유효성 검사 메서드
+	public void valid(String token) throws Exception {
+		Jwts.parser().setSigningKey(SALT.getBytes("UTF-8")).parseClaimsJws(token);
+	}
+}
+```
+
+
+</details>
+<details>
+<summary>WebConfig.java</summary>
+
+
+```java
+@Configuration
+@EnableWebMvc
+public class WebConfig implements WebMvcConfigurer {
+	
+	@Autowired
+	private JwtInterceptor jwtInterceptor;
+	
+	// 필드를 통해 의존성을 주입 받기 
+	@Override
+	public void addInterceptors(InterceptorRegistry registry) {
+		registry.addInterceptor(jwtInterceptor)
+		.addPathPatterns("/**") // 모든 애들이 통과되게끔
+		// 경로중에 /api/login가 있다면 동작 시키지 않겠다
+		.excludePathPatterns("/api/login", "/swagger-resources/**", "/swagger-ui/**", "/v2/api-docs");
+	}
+
+}
+```
+
+
+</details>
+<details>
 <summary>UserController.java</summary>
 
 
@@ -23,38 +83,7 @@ public class UserController {
 	// UserService 라고 하는 친구를 주입
 	@Autowired
 	private UserService userService;
-
-	// 유저 등록하기(회원가입)
-	@ApiOperation("유저 등록하기(회원가입)")
-	@PostMapping("/signup")
-	public ResponseEntity<Map<String, Object>> signup(@RequestBody User user) throws UnsupportedEncodingException {
-		Map<String, Object> result = new HashMap<String, Object>();
-		HttpStatus status = null;
-
-		User dbUser1 = userService.getUserOne(user.getUserId());
-		User dbUser2 = userService.getUserNick(user.getUserNickname());
-
-		// null 값이면 id가 중복되는 게 없으므로 회원가입 성공
-		if (dbUser1 == null && dbUser2 == null) {
-			userService.signup(user);
-			result.put("message", SUCCESS);
-			status = HttpStatus.ACCEPTED;
-		} else {
-			// 아이디가 겹칠 때
-			if (dbUser1 != null) {
-				result.put("message", 1);
-				status = HttpStatus.INTERNAL_SERVER_ERROR;
-			}
-			// 닉네임이 겹칠때
-			else {
-				result.put("message", 2);
-				status = HttpStatus.INTERNAL_SERVER_ERROR;
-			}
-		}
-
-		return new ResponseEntity<Map<String, Object>>(result, status);
-	}
-
+	
 	// 로그인
 	@ApiOperation("로그인")
 	@PostMapping("/login")
@@ -89,65 +118,6 @@ public class UserController {
 
 		return new ResponseEntity<Map<String, Object>>(result, status);
 	}
-
-	// 유저아이디에 해당하는 유저 조회
-	@ApiOperation("유저아이디에 해당하는 유저 조회")
-	@GetMapping("/{id}")
-	public ResponseEntity<User> selectList(@PathVariable String id) {
-		User user = userService.getUserOne(id);
-
-		return new ResponseEntity<User>(user, HttpStatus.OK);
-	}
-
-	// 유저 정보 수정하기
-	@ApiOperation("유저 정보 수정하기")
-	@PutMapping("/mypage/userInfo")
-	public ResponseEntity<Map<String, Object>> doUpdate(@RequestBody User user) {
-
-		Map<String, Object> result = new HashMap<String, Object>();
-		HttpStatus status = null;
-		
-		User dbUser1 = userService.getUserOne(user.getUserId());
-		User dbUser2 = userService.getUserNick(user.getUserNickname());
-		
-		// 수정하는 사람의 아이디로 db에 있는 닉네임을 가져와서 같은지 확인
-		if (user.getUserNickname().equals(dbUser1.getUserNickname())) {
-			// 닉네임이 같다면 성공
-			userService.updateUser(user);
-			result.put("message", SUCCESS);
-			status = HttpStatus.ACCEPTED;
-		} else {
-			// 다르면 db에 해당 닉네임이 있는지 확인
-			if (dbUser2 == null) {
-				userService.updateUser(user);
-				result.put("message", SUCCESS);
-				status = HttpStatus.ACCEPTED;
-			}
-			// 닉네임이 겹칠때
-			else {
-				result.put("message", 1);
-				status = HttpStatus.INTERNAL_SERVER_ERROR;
-			}
-		}
-		return new ResponseEntity<Map<String, Object>>(result, status);
-	}
-
-	// 유저 탈퇴
-	@ApiOperation("유저 탈퇴")
-	@PutMapping("/usercancel/{id}")
-	public ResponseEntity<Void> UserCancel(@PathVariable String id) {
-		userService.UserCancel(id);
-		return new ResponseEntity<Void>(HttpStatus.OK);
-	}
-
-	// 유저 정지
-	@ApiOperation("유저 정지")
-	@PutMapping("/userban/{id}")
-	public ResponseEntity<Void> UserBan(@PathVariable String id) {
-		userService.UserBan(id);
-		return new ResponseEntity<Void>(HttpStatus.OK);
-	}
-
 }
 ```
 
@@ -164,12 +134,6 @@ public class UserServiceImpl implements UserService {
 	@Autowired
 	private UserDao userDao;
 	
-	// 회원가입
-	@Override
-	public void signup(User user) {
-		userDao.signup(user);
-	}
-
 	// 로그인
 	@Override
 	public User login(String id) {
@@ -190,12 +154,6 @@ public class UserServiceImpl implements UserService {
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ssafy.video.model.dao.UserDao">
-
-	<insert id="signup" parameterType="User">
-		INSERT INTO User
-		VALUES
-		(#{userId}, #{userPw}, #{userName}, #{userPhone}, #{userEmail}, #{userNickname}, false, 'Y')
-	</insert>
 	
 	<select id="getUserOne" parameterType="String" resultType="User">
 		SELECT * 
@@ -203,12 +161,6 @@ public class UserServiceImpl implements UserService {
 		WHERE userId = #{userId};
 	</select>
 	
-	<!-- 유저 닉네임 조회 -->
-	<select id="getUserNick" parameterType="String" resultType="User">
-		SELECT * 
-		FROM User
-		WHERE userNickname = #{userNickname};
-	</select>
 </mapper>
 ```
 
