@@ -153,5 +153,30 @@ public class UserController {
 
 
 </details>
+<details>
+<summary>UserController.java</summary>
 
+
+```java
+@Service
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private UserDao userDao;
+	
+	// 회원가입
+	@Override
+	public void signup(User user) {
+		userDao.signup(user);
+	}
+
+	// 로그인
+	@Override
+	public User login(String id) {
+		return userDao.getUserOne(id);
+	}
+}
 ```
+
+
+</details>
