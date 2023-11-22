@@ -91,11 +91,11 @@ public class ProductServiceImpl implements ProductService {
 
 
 - 유니폼 상품 페이지
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/aa9b16e3-80bf-449c-8762-cb8a34e79e10" width="700" height="370">
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/cbc8e372-97c4-4a31-ae4e-5b6cd9d1e223" width="700" height="370">
 
 
 - 모자 상품 페이지
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/1ddc50c6-a326-4c66-b5a9-23fe681a02cd" width="700" height="370">
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/c282d3f8-1171-4085-8d92-8264833c4678" width="700" height="370">
 
 
 </details>
