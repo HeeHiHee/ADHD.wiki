@@ -214,7 +214,11 @@ public class UserServiceImpl implements UserService {
 
 
 </details>
+
+
 ---
+
+
 #### ✔회원가입 
 - 회원가입 시 사용자가 입력한 ID와 닉네임이 현재 DB에 있는지 확인 후 중복되지 않으면 회원가입 성공
 - 주소 API를 사용해 사용자의 배송지 등록 
