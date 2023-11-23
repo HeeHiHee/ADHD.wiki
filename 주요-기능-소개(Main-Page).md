@@ -221,3 +221,14 @@ public class ProductServiceImpl implements ProductService {
 #### ✔ YouTube API 연결
 - Main 페이지 하단에서 NC다이노스 구단 유튜브 채널의 영상을 업로드 최신순으로 보여줌
 - 영상 클릭 시 영상 실행 및 해당 유튜브 페이지로 이동
+
+#### 🖥 Visual
+<details>
+<summary>Img</summary>
+
+
+- YouTube API 연결 화 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/aac40eee-73cb-4a0c-89f5-1ec3cba631c7" width="700" height="370">
+
+
+</details>
