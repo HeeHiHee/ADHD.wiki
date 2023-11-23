@@ -174,7 +174,7 @@ public class UserServiceImpl implements UserService {
 
 
 - 로그인 화면
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/99a35be7-c2d4-4cdb-b0ef-c79ff58ff4f1" width="700" height="370">
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/3b822203-131d-416a-99e4-95595f8801cf" width="700" height="370">
 
 
 - 로그인 전 화면
@@ -324,11 +324,11 @@ public class UserServiceImpl implements UserService {
 
 
 - 회원가입 화면  
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/e69f138f-ac2a-41ae-88e7-f4297a315b64" width="700" height="370">
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/23726d43-4780-425f-a740-16fea33cc40a" width="700" height="370">
 
 
 - 회원가입 실패 화면  
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/6b68dcfb-60dc-4ba9-ae49-b7f02d1de765" width="700" height="370">
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/68e0edc6-2275-4466-b610-1bd2514cd9a1" width="700" height="370">
 
 
 </details>
