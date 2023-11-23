@@ -227,7 +227,7 @@ public class ProductServiceImpl implements ProductService {
 <summary>Img</summary>
 
 
-- YouTube API 연결 화 
+- YouTube API 연결 화면 
 <img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/aac40eee-73cb-4a0c-89f5-1ec3cba631c7" width="700" height="370">
 
 
