@@ -918,8 +918,8 @@ public class BasketServiceImpl implements BasketService {
 <img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/cbc8e372-97c4-4a31-ae4e-5b6cd9d1e223" width="700" height="370">
 
 
-- 장바구니 상품 등록 화면 (수정해야해) 
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/c282d3f8-1171-4085-8d92-8264833c4678" width="700" height="370">
+- 장바구니 상품 등록 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/86a3ea79-a8ec-4351-baaa-3fec9d09be01" width="700" height="370">
 
 
 </details>
@@ -1161,12 +1161,9 @@ public class ManagerServiceImpl implements ManagerService {
 <summary>Img</summary>
 
 
-- 공지사항 목록 화면 (수정해야해) 
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/cbc8e372-97c4-4a31-ae4e-5b6cd9d1e223" width="700" height="370">
+- 공지사항과 이벤트 목록 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/b40886db-e91a-425f-9a70-a9c08ada0284" width="700" height="370"> 
 
-
-- 이벤트 목록 화면 (수정해야해) 
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/c282d3f8-1171-4085-8d92-8264833c4678" width="700" height="370">
 
 
 </details>
