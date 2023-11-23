@@ -105,6 +105,7 @@ public class ProductServiceImpl implements ProductService {
 #### ✔ 상품 상세 페이지 
  - 상품 사이즈, 옵션, 상세옵션, 수량 선택 가능함
  - 장바구니 등록 또는 바로 구매 가능
+ - 해당 상품에 대한 리뷰와 문의사항 CRUD
 
 #### ⌨CODE
 <details>
@@ -254,8 +255,14 @@ public class ProductServiceImpl implements ProductService {
 <summary>Img</summary>
 
 
-- 상품 상세 페이지(수정해야해)
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/aa9b16e3-80bf-449c-8762-cb8a34e79e10" width="700" height="370">
+- 상품 상세 페이지1 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/ce3281bb-4233-4de9-8ede-ad7efe13983b" width="700" height="370">
+
+- 상품 상세 페이지2 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/450b6d6f-12ac-476e-bbb1-2a3587c1c9bb" width="700" height="370">
+
+- 상품 상세 페이지3 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/4b7a9004-d7b8-4913-9076-7639a290043c" width="700" height="370">
 
 
 </details>
