@@ -591,12 +591,19 @@ public class ReviewServiceImpl implements ReviewService {
 <summary>Img</summary>
 
 
-- 리뷰 리스트 화면
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/cbc8e372-97c4-4a31-ae4e-5b6cd9d1e223" width="700" height="370">
+- 나의 리뷰 리스트 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/be70cd44-07b4-4cbe-831f-050f08570fc7" width="700" height="370">
 
 
-- 리뷰 등록 화면 
-<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/c282d3f8-1171-4085-8d92-8264833c4678" width="700" height="370">
+- 나의 리뷰 수정 화면 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/09f481db-679b-4fc1-8eb7-6bccadce94a8" width="700" height="370">
+
+- 나의 문의 리스트 화면
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/2dfb3a71-762c-46cf-afc9-9882418a39ba" width="700" height="370">
+
+
+- 나의 문의 수정 화면 
+<img src="https://github.com/HeeHiHee/adhd_back/assets/111411965/33cb3103-3c2a-4b82-b3fd-f419afe8417d" width="700" height="370">
 
 
 </details>
